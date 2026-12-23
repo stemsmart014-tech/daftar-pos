@@ -970,6 +970,14 @@ input[type=text],input[type=tel],input[type=search],select{
         if (!name || !isFinite(price)) { toast('اكتب اسم الصنف وسعر البيع'); return; }
         var id = ui.sheet && ui.sheet.productId;
         var p = id ? findProduct(id) : null;
+        if (barcode) {
+            var clash = null;
+            for (var i = 0; i < db.products.length; i++) {
+                var other = db.products[i];
+                if (other.id !== id && String(other.barcode || '') === barcode) clash = other;
+            }
+            if (clash) { toast('الباركود ده متسجل على: ' + clash.name); return; }
+        }
         if (p) {
             p.name = name; p.price = price; p.cost = isFinite(cost) ? cost : 0;
             p.qty = isFinite(qty) ? qty : 0; p.cat = cat; p.barcode = barcode;
